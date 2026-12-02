@@ -1,0 +1,41 @@
+{
+  "source": "https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16/raw/64105115dc5bd9477f9fde23c906c05cfe04f843/README.md",
+  "queries": [
+    "Write a Python function that counts the frequency of each element in a list of lists.",
+    "Write a function that orders a dictionary with tuple keys by the product of each key's tuple values.",
+    "What symptoms and common triggers help distinguish eczema from other inflammatory skin conditions?",
+    "How can someone reduce exposure to pollen during allergy season?"
+  ],
+  "documents": [
+    "def frequency_lists(list1):\n    flattened = [item for sublist in list1 for item in sublist]\n    counts = {}\n    for item in flattened:\n        if item in counts:\n            counts[item] += 1\n        else:\n            counts[item] = 1\n    return counts",
+    "def sort_dict_item(test_dict):\n    return {key: test_dict[key] for key in sorted(test_dict.keys(), key=lambda ele: ele[0] * ele[1])}",
+    "Eczema commonly causes itchy, dry, inflamed patches of skin. The affected areas may look red, scaly, cracked, or darker than the surrounding skin depending on skin tone. Symptoms can flare after exposure to irritants, allergens, stress, or changes in weather.",
+    "People with pollen allergy can reduce exposure by staying indoors on dry, windy days, avoiding early-morning outdoor activity, and going outside after rain when pollen levels are lower. They should check pollen forecasts, close windows and doors when counts are high, and consider starting allergy medication before symptoms begin if high pollen is expected.\nAfter being outside, showering, changing clothes, avoiding outdoor laundry drying, and wearing a face mask for yard work can help limit pollen contact."
+  ],
+  "reference_cuda_scores": [
+    [
+      0.8069,
+      0.0252,
+      0.0001,
+      -0.0312
+    ],
+    [
+      0.0446,
+      0.6466,
+      -0.0514,
+      0.0385
+    ],
+    [
+      -0.0098,
+      -0.041,
+      0.645,
+      0.0998
+    ],
+    [
+      -0.0215,
+      0.0212,
+      0.1197,
+      0.7679
+    ]
+  ]
+}
