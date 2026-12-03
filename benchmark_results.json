@@ -1,0 +1,195 @@
+{
+  "hardware": "Ascend 910B2C",
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "software": {
+    "python": "3.12.13",
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0.post7",
+    "cann": "9.2.1",
+    "npu_smi": "| npu-smi 25.0.rc1.1               Version: 25.0.rc1.1                                           |"
+  },
+  "server_configuration": {
+    "mem_fraction_static": "default",
+    "mem_fraction_static_resolved": 0.594,
+    "flags": [
+      "--is-embedding",
+      "--chunked-prefill-size=-1",
+      "--disable-radix-cache",
+      "--attention-backend=ascend"
+    ]
+  },
+  "startup_and_memory": {
+    "flag_off": {
+      "free_hbm_before_start_gb": 60.32267761230469,
+      "free_hbm_after_start_gb": 23.637081146240234,
+      "free_hbm_after_stop_gb": 60.27052688598633,
+      "log_snippets": [
+        "[2026-12-02 22:36:00 PID171104] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 322944, K size: 17.25 GB, V size: 17.25 GB",
+        "[2026-12-02 22:36:00 PID171104] Memory pool end. avail mem=23.94 GB"
+      ]
+    },
+    "flag_on": {
+      "free_hbm_before_start_gb": 60.27248001098633,
+      "free_hbm_after_start_gb": 58.26057052612305,
+      "free_hbm_after_stop_gb": 60.274227142333984,
+      "log_snippets": [
+        "[2026-12-02 22:39:51 PID173433] KV Cache skipped (no-op pool). Logical #tokens: 322944, physical K/V size: ~14336.0 KB placeholder",
+        "[2026-12-02 22:39:51 PID173433] Memory pool end. avail mem=58.44 GB"
+      ],
+      "get_kv_size_bytes": [
+        0,
+        0
+      ]
+    },
+    "free_hbm_gain_after_start_gb": 34.62348937988281
+  },
+  "embedding_accuracy": {
+    "e2e_flag_off_vs_on": {
+      "hardware": "Ascend 910B2C",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "min_cosine": 0.9999998807907104,
+      "max_abs_diff": 0.0,
+      "top1_retrieval_match": true
+    },
+    "flag_off_smoke_throughput_items_per_second": 475.42214305051334,
+    "flag_on_smoke_throughput_items_per_second": 530.2057940649498
+  },
+  "sustained_throughput": {
+    "duration_seconds_per_run": 60,
+    "runs_per_mode": 3,
+    "request_stream": {
+      "seed": 1413,
+      "prompt_count": 12,
+      "workers": 8,
+      "batch_size": 4
+    },
+    "flag_off": {
+      "free_hbm_before_start_gb": 60.32267761230469,
+      "free_hbm_after_start_gb": 23.637081146240234,
+      "free_hbm_after_stop_gb": 60.27052688598633,
+      "runs": [
+        {
+          "run": 1,
+          "duration_seconds": 60.01010713702999,
+          "items": 32684,
+          "items_per_second": 544.6415872140966,
+          "seed": 1413,
+          "workers": 8,
+          "batch_size": 4
+        },
+        {
+          "run": 2,
+          "duration_seconds": 60.04896376491524,
+          "items": 32960,
+          "items_per_second": 548.8854083982964,
+          "seed": 1413,
+          "workers": 8,
+          "batch_size": 4
+        },
+        {
+          "run": 3,
+          "duration_seconds": 60.04194177989848,
+          "items": 33024,
+          "items_per_second": 550.015522833343,
+          "seed": 1413,
+          "workers": 8,
+          "batch_size": 4
+        }
+      ],
+      "mean_items_per_second": 547.8475061485786,
+      "startup_log_snippets": [
+        "[2026-12-02 22:36:00 PID171104] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 322944, K size: 17.25 GB, V size: 17.25 GB",
+        "[2026-12-02 22:36:00 PID171104] Memory pool end. avail mem=23.94 GB"
+      ]
+    },
+    "flag_on": {
+      "free_hbm_before_start_gb": 60.27248001098633,
+      "free_hbm_after_start_gb": 58.26057052612305,
+      "free_hbm_after_stop_gb": 60.274227142333984,
+      "runs": [
+        {
+          "run": 1,
+          "duration_seconds": 60.63677895301953,
+          "items": 32552,
+          "items_per_second": 536.8359032596504,
+          "seed": 1413,
+          "workers": 8,
+          "batch_size": 4
+        },
+        {
+          "run": 2,
+          "duration_seconds": 60.060720968060195,
+          "items": 32484,
+          "items_per_second": 540.852648393527,
+          "seed": 1413,
+          "workers": 8,
+          "batch_size": 4
+        },
+        {
+          "run": 3,
+          "duration_seconds": 60.032496934058145,
+          "items": 32160,
+          "items_per_second": 535.7098512048516,
+          "seed": 1413,
+          "workers": 8,
+          "batch_size": 4
+        }
+      ],
+      "mean_items_per_second": 537.799467619343,
+      "startup_log_snippets": [
+        "[2026-12-02 22:39:51 PID173433] KV Cache skipped (no-op pool). Logical #tokens: 322944, physical K/V size: ~14336.0 KB placeholder",
+        "[2026-12-02 22:39:51 PID173433] Memory pool end. avail mem=58.44 GB"
+      ]
+    },
+    "delta_percent": -1.8340940529006589,
+    "interpretation": "Flag-on mean throughput was 1.83% lower in this 60-second x 3 run set."
+  },
+  "attention_operator_comparison": {
+    "causal": {
+      "sequence_lengths": [
+        20,
+        17,
+        35,
+        23
+      ],
+      "raw_tnd_call_count": 1,
+      "prompt_flash_attention_call_count": 1,
+      "raw_tnd_ms": 0.09316812890271345,
+      "prompt_ms": 0.49243220128119,
+      "sdpa_ms": 0.8655101992189884,
+      "raw_tnd_speedup_vs_sdpa": 9.28976689145231,
+      "prompt_speedup_vs_sdpa": 1.7576230737290115,
+      "raw_tnd_vs_sdpa_max_abs_diff": 0.0,
+      "raw_tnd_vs_sdpa_min_cosine": 0.9999997615814209,
+      "prompt_vs_sdpa_max_abs_diff": 0.0
+    },
+    "encoder_only": {
+      "sequence_lengths": [
+        20,
+        17,
+        35,
+        23
+      ],
+      "raw_tnd_call_count": 1,
+      "prompt_flash_attention_call_count": 1,
+      "raw_tnd_ms": 0.09251450343678395,
+      "prompt_ms": 0.43117076468964416,
+      "sdpa_ms": 0.7843241328373551,
+      "raw_tnd_speedup_vs_sdpa": 8.477850539113485,
+      "prompt_speedup_vs_sdpa": 1.819056849556834,
+      "raw_tnd_vs_sdpa_max_abs_diff": 0.0,
+      "raw_tnd_vs_sdpa_min_cosine": 0.9999998211860657,
+      "prompt_vs_sdpa_max_abs_diff": 0.0
+    }
+  },
+  "nemotron3_embedding_smoke": {
+    "model": "Nemotron-3-Embed-1B-BF16",
+    "status": "passed",
+    "embedding_shape": [
+      3,
+      2048
+    ],
+    "min_norm": 0.9999999403953552,
+    "max_norm": 1.0
+  }
+}
